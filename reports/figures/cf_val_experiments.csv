@@ -1,0 +1,16 @@
+Model,Parametre,Val_RMSE,Val_MAE
+SVD,"n_factors=20, reg_all=0.05",0.8774,0.6725
+SVD,"n_factors=20, reg_all=0.02",0.8775,0.6727
+SVD,"n_factors=50, reg_all=0.05",0.8782,0.6735
+SVD,"n_factors=50, reg_all=0.1",0.8787,0.6739
+SVD,"n_factors=20, reg_all=0.1",0.8788,0.6736
+SVD,"n_factors=100, reg_all=0.1",0.8801,0.6749
+SVD,"n_factors=50, reg_all=0.02",0.8814,0.6761
+SVD,"n_factors=100, reg_all=0.05",0.8816,0.6756
+SVD,"n_factors=100, reg_all=0.02",0.8895,0.6818
+User-based kNN,"k=40, sim=cosine",1.0117,0.7725
+User-based kNN,"k=20, sim=cosine",1.0125,0.7709
+Item-based kNN,"k=60, sim=cosine",1.0145,0.7809
+Item-based kNN,"k=40, sim=cosine",1.0365,0.796
+Item-based kNN,"k=20, sim=cosine",1.0782,0.8258
+Item-based kNN,"k=10, sim=cosine",1.1372,0.8696
