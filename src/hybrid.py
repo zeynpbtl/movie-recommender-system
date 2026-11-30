@@ -50,3 +50,25 @@ class HybridRecommender:
         ranked = np.argsort(scores)[::-1]
         ranked_ids = [self.movie_ids[int(i)] for i in ranked]
         return filter_seen(ranked_ids, seen, k)
+    
+    def recommend_with_scores(self, user_id, k=10):
+        """(movieId, skor) çiftleri döndürür. API için."""
+        seen = self.seen.get(user_id, set())
+        row = {m: i for i, m in enumerate(self.movie_ids)}
+
+        if user_id not in self.history:               # soğuk başlangıç
+            ids = filter_seen(self.popular_ids, seen, k)
+            return [(m, float(self.pop_scores[row[m]])) for m in ids if m in row]
+
+        collab, content = self._components(user_id)
+        w1, w2, w3 = self.weights
+        scores = w1 * collab + w2 * content + w3 * self.pop_scores
+        out = []
+        for i in np.argsort(scores)[::-1]:
+            movie_id = self.movie_ids[int(i)]
+            if movie_id in seen:
+                continue
+            out.append((movie_id, float(scores[int(i)])))
+            if len(out) == k:
+                break
+        return out

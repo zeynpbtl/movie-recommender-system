@@ -13,6 +13,7 @@ from src.data_prep import (
     PROCESSED_DIR,
     compute_bayesian_popularity,
     load_processed,
+    load_onboarding,
 )
 from src.hybrid import HybridRecommender
 
@@ -71,10 +72,13 @@ def recommend(
 ):
     """user_id verilirse hibrit öneri, movie_ids verilirse (örn. 1,260,296) içerik tabanlı öneri."""
     if user_id is not None:
-        ids = hybrid.recommend(user_id, k)
+        pairs = hybrid.recommend_with_scores(user_id, k)
+        items = describe([m for m, _ in pairs])
+        for item, (_, score) in zip(items, pairs):
+            item["score"] = round(score, 4)
         return {
             "yontem": "popüler (soğuk başlangıç)" if user_id not in hybrid.history else "hibrit",
-            "oneriler": describe(ids),
+            "oneriler": items,
         }
 
     if movie_ids:
@@ -88,3 +92,7 @@ def recommend(
         }
 
     raise HTTPException(status_code=400, detail="user_id veya movie_ids verin")
+@app.get("/onboarding")
+def onboarding():
+    """Yeni kullanıcıya gösterilecek, tanınan filmler."""
+    return describe(load_onboarding()["movieId"].astype(int))

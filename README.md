@@ -35,6 +35,8 @@ Komutlar proje kökünden çalıştırılır. Sıra önemlidir.
 | 4 | `python -m src.tune_hybrid` | Hibrit ağırlıklarını validation üzerinde arar | ~1-2 dk |
 | 5 | `python -m src.evaluate` | Modelleri test setinde karşılaştırır (`reports/model_comparison.csv`) | ~1 dk |
 | 6 | `python -m uvicorn api.main:app` | API'yi başlatır | açılış 10-30 sn |
+| 7 | `python -m tests.smoke_test` | API uçlarını otomatik test eder | ~30 sn |
+| 8 | `python -m streamlit run ui/app.py` | Arayüzü açar (API açıkken, ayrı terminalde) | anında |
 
 Model ve işlenmiş veri dosyaları Git'e dahil değildir, 1-3. adımlarla üretilir.
 
@@ -47,6 +49,7 @@ Başlattıktan sonra: http://127.0.0.1:8000/docs (etkileşimli dokümantasyon)
 | `GET /search` | `q` (film adından parça), `limit` (varsayılan 20) | Eşleşen filmler: `movieId`, `title`, `genres` |
 | `GET /similar` | `movie_id`, `k` (varsayılan 10) | Benzer filmler: `movieId`, `title`, `genres`, `score` |
 | `GET /recommend` | `user_id` **veya** `movie_ids` (virgülle: `1,260,296`), `k` | `yontem` ve `oneriler` listesi |
+| `GET /onboarding` | yok | Yeni kullanıcıya gösterilecek tanınan filmler: `movieId`, `title`, `genres` |
 
 `/recommend` davranışı:
 - `user_id` geçmişte varsa: hibrit model (SVD 0.3, içerik 0.1, popülerlik 0.6)
