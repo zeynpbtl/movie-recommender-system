@@ -1,0 +1,6 @@
+Model,Precision@10,Recall@10,NDCG@10,n_users,n_users_without_recs,Farklı_film
+Popülerlik (kıyas),0.0242,0.0434,0.0399,565,0,64
+İçerik tabanlı,0.0028,0.0068,0.0064,565,0,1662
+İşbirlikçi (SVD),0.0154,0.0228,0.0225,565,0,131
+Hibrit A (0/0.2/0.8),0.0264,0.0462,0.0421,565,0,107
+Hibrit B (0.3/0.1/0.6),0.0262,0.0474,0.0425,565,0,74
